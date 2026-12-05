@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Razem ❤️</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16161c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Razem">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="razem.css">
+</head>
+<body>
+<header>
+  <h1>❤️ Razem</h1>
+  <div id="status">łączenie…</div>
+  <button id="chatBtn" class="ghost">💬<span class="lbl"> Czat</span> <span id="badge" class="badge hidden"></span></button>
+  <button id="gearBtn" class="ghost" title="Ustawienia">⚙️</button>
+</header>
+
+<nav id="tabs">
+  <button data-tab="love" class="on"><i>💌</i><span>Myślę</span></button>
+  <button data-tab="qa"><i>❓</i><span>Pytanie</span></button>
+  <button data-tab="films"><i>🎡</i><span>Filmy</span></button>
+  <button data-tab="music"><i>🎵</i><span>Muzyka</span></button>
+  <button data-tab="calendar"><i>📅</i><span>Kalendarz</span></button>
+  <button data-tab="draw"><i>🎨</i><span>Kalambury</span></button>
+  <button data-tab="games"><i>🎲</i><span>Gry</span></button>
+</nav>
+
+<!-- ===== USTAWIENIA ===== -->
+<section id="setup" class="hidden">
+  <div class="panel setup">
+    <h2>Witaj w „Razem” ❤️</h2>
+    <label>Twoje imię <input id="sName" maxlength="20" autocomplete="off"></label>
+    <label>Imię drugiej osoby <input id="sPartner" maxlength="20" autocomplete="off"></label>
+    <label>Kod pary <input id="sPair" autocomplete="off" autocapitalize="off" placeholder="wklej kod albo wygeneruj"></label>
+    <div class="row">
+      <button id="sGen" class="ghost">Wygeneruj kod</button>
+      <button id="sCopy" class="ghost">Kopiuj kod</button>
+    </div>
+    <div class="hint">Kod pary musi być <b>taki sam</b> jak w rozszerzeniu i u drugiej osoby. Jedna osoba go generuje i wysyła drugiej.
+      Imiona wpiszcie „na krzyż” – u niej: jej imię i Twoje, dokładnie tak samo zapisane.</div>
+    <div class="row">
+      <button id="sSave" class="big">Zapisz</button>
+      <button id="sCancel" class="ghost hidden" onclick="location.reload()">Anuluj</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- ===== MYŚLĘ O TOBIE ===== -->
+  <section id="tab-love">
+    <div class="panel narrow">
+      <h2>💌 Wyślij na telefon <span id="partnerTopicName"></span></h2>
+      <div class="love" id="loveButtons"></div>
+      <div class="row">
+        <input id="loveCustom" maxlength="140" placeholder="własna wiadomość…">
+        <button id="loveSend">Wyślij</button>
+      </div>
+      <div class="status" id="loveStatus"></div>
+      <details>
+        <summary>📱 Jak dostawać te wiadomości na telefon?</summary>
+        <div class="hint">
+          1. Zainstaluj darmową aplikację <b>ntfy</b> (App Store / Google Play) i zezwól na powiadomienia.<br>
+          2. Kliknij <b>+</b> i wpisz swój temat: <span class="mono" id="myTopic"></span>
+          <button id="copyMyTopic" class="ghost">Kopiuj mój temat</button><br>
+          3. iPhone: Ustawienia → Skupienie → Nie przeszkadzać → Aplikacje → Dodaj → <b>ntfy</b>
+          (żeby przychodziło także w trybie „Nie przeszkadzać”).
+        </div>
+      </details>
+      <details>
+        <summary>📲 Temat drugiej osoby (np. do skrótu w iPhonie)</summary>
+        <div class="hint"><span class="mono" id="partnerTopic"></span>
+          <button id="copyPartnerTopic" class="ghost">Kopiuj temat drugiej osoby</button></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== PYTANIE DNIA ===== -->
+  <section id="tab-qa" class="hidden">
+    <div class="panel narrow">
+      <div class="hint" id="qaDate"></div>
+      <div class="q" id="qaQuestion"></div>
+      <div id="qaMineBox">
+        <textarea id="qaInput" maxlength="1000" placeholder="Twoja odpowiedź…"></textarea>
+        <button id="qaSend">Odpowiedz</button>
+      </div>
+      <div id="qaMine" class="hidden">
+        <div class="who">Ty:</div>
+        <div class="answer" id="qaMineText"></div>
+      </div>
+      <div class="who" id="qaTheirsWho"></div>
+      <div class="answer" id="qaTheirs"></div>
+      <details>
+        <summary>📚 Wasze poprzednie odpowiedzi</summary>
+        <div id="qaArchive"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== KOŁO FILMÓW ===== -->
+  <section id="tab-films" class="hidden">
+    <div class="cols">
+      <div class="panel">
+        <h2>Nasza lista filmów</h2>
+        <div class="row">
+          <input id="filmTitle" placeholder="Tytuł filmu / serialu" maxlength="100">
+          <input id="filmUrl" placeholder="link (opcjonalnie)">
+          <button id="filmAdd">Dodaj</button>
+        </div>
+        <label class="check"><input type="checkbox" id="filmShowWatched"> pokaż obejrzane</label>
+        <ul id="filmList" class="list"></ul>
+      </div>
+      <div class="panel center">
+        <div class="wheelWrap">
+          <div class="pointer">▼</div>
+          <canvas id="wheel" width="520" height="520"></canvas>
+        </div>
+        <button id="spin" class="big">🎡 Zakręć!</button>
+        <div class="hint">Kręcić może każde z was – koło obraca się u obojga tak samo.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MUZYKA ===== -->
+  <section id="tab-music" class="hidden">
+    <div class="panel">
+      <h2>Wspólna playlista</h2>
+      <div class="row">
+        <input id="songUrl" placeholder="Wklej link z YouTube (piosenka / teledysk)">
+        <button id="songAdd">Dodaj</button>
+      </div>
+      <div class="row">
+        <button id="musicStart" class="big">▶ Słuchajmy razem</button>
+        <button id="musicNext" class="ghost">⏭ Następna</button>
+        <label class="check"><input type="checkbox" id="musicShuffle"> losowo</label>
+      </div>
+      <div class="hint" id="musicHint"></div>
+      <ol id="songList" class="list songs"></ol>
+    </div>
+  </section>
+
+  <!-- ===== KALENDARZ ===== -->
+  <section id="tab-calendar" class="hidden">
+    <div class="panel">
+      <div class="calHead">
+        <button id="calPrev" class="ghost">◀</button>
+        <h2 id="calTitle"></h2>
+        <button id="calNext" class="ghost">▶</button>
+      </div>
+      <div class="row">
+        <input type="date" id="photoDate">
+        <input id="photoCaption" placeholder="podpis (opcjonalnie)" maxlength="140">
+        <button id="photoPick">📸 Dodaj zdjęcie dnia</button>
+        <input type="file" id="photoFile" accept="image/*" hidden>
+      </div>
+      <div class="hint" id="calStats"></div>
+      <div id="calGrid" class="calGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== KALAMBURY ===== -->
+  <section id="tab-draw" class="hidden">
+    <div class="cols draw">
+      <div class="panel">
+        <div class="row between">
+          <div id="drawInfo" class="drawInfo">Kliknij „Rysuję!”, żeby zacząć rundę.</div>
+          <div id="drawTimer" class="timer"></div>
+        </div>
+        <canvas id="board" width="900" height="560"></canvas>
+        <div class="row tools" id="drawTools">
+          <span id="colors"></span>
+          <button class="size" data-s="4">•</button>
+          <button class="size on" data-s="9">●</button>
+          <button class="size" data-s="22">⬤</button>
+          <button id="drawClear" class="ghost">🗑️</button>
+        </div>
+      </div>
+      <div class="panel side">
+        <div class="score" id="drawScore"></div>
+        <button id="drawStart" class="big">✏️ Rysuję!</button>
+        <button id="drawSkip" class="ghost hidden">🔄 Inne hasło</button>
+        <button id="drawGiveUp" class="ghost hidden">🏳️ Pokaż hasło</button>
+        <div class="row">
+          <input id="guess" placeholder="Zgadnij… (Enter)" maxlength="60" enterkeyhint="send">
+        </div>
+        <ul id="guesses" class="guesses"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GRY ===== -->
+  <section id="tab-games" class="hidden">
+    <div class="panel">
+      <div class="row gamePick">
+        <button data-game="ttt">❌⭕ Kółko i krzyżyk</button>
+        <button data-game="c4">🔴🟡 Połącz 4</button>
+        <button data-game="ships">🚢 Statki</button>
+        <button data-game="checkers">⚫⚪ Warcaby</button>
+      </div>
+      <div id="gameInfo" class="gameInfo">Wybierz grę – druga osoba dostanie zaproszenie.</div>
+      <div id="gameArea" class="gameArea"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== CZAT ===== -->
+<aside id="chat" class="hidden">
+  <div class="chatHead">💬 Czat <button id="chatClose" class="ghost">✕</button></div>
+  <div id="chatLog" class="chatLog"></div>
+  <div class="row"><input id="chatInput" placeholder="Napisz…" maxlength="500" enterkeyhint="send"></div>
+</aside>
+
+<div id="modal" class="modal hidden"><div class="modalBox" id="modalBox"></div></div>
+<div id="toasts" class="toasts"></div>
+
+<script src="platform-web.js"></script>
+<script src="words.js"></script>
+<script src="questions.js"></script>
+<script src="razem-core.js"></script>
+<script src="razem-love.js"></script>
+<script src="razem-films.js"></script>
+<script src="razem-music.js"></script>
+<script src="razem-calendar.js"></script>
+<script src="razem-draw.js"></script>
+<script src="razem-games.js"></script>
+<script src="razem-start.js"></script>
+</body>
+</html>

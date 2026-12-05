@@ -1,0 +1,20 @@
+// Hasła do kalamburów
+const WORDS = [
+  "kot", "pies", "słoń", "żyrafa", "pingwin", "motyl", "ślimak", "ryba", "rekin", "żaba", "koń", "krowa", "świnia", "kura",
+  "sowa", "lew", "małpa", "wąż", "pająk", "pszczoła", "jednorożec", "smok", "dinozaur", "wieloryb", "ośmiornica", "jeż",
+  "dom", "zamek", "wieża", "most", "latarnia", "namiot", "igloo", "kościół", "szpital", "szkoła", "piramida",
+  "samochód", "rower", "samolot", "statek", "pociąg", "rakieta", "helikopter", "hulajnoga", "autobus", "łódka", "balon",
+  "jabłko", "banan", "arbuz", "truskawka", "pizza", "hamburger", "lody", "tort", "kanapka", "jajko", "marchewka",
+  "ananas", "cytryna", "frytki", "sushi", "pączek", "kawa", "herbata", "popcorn", "czekolada", "makaron", "zupa",
+  "słońce", "księżyc", "gwiazda", "chmura", "deszcz", "tęcza", "błyskawica", "śnieg", "bałwan", "drzewo", "kwiat",
+  "góra", "wulkan", "wyspa", "plaża", "las", "rzeka", "wodospad", "kaktus", "grzyb", "liść", "palma",
+  "telefon", "komputer", "telewizor", "zegar", "okulary", "parasol", "klucz", "lampa", "krzesło", "łóżko", "wanna",
+  "nożyczki", "ołówek", "książka", "gitara", "pianino", "bęben", "aparat", "słuchawki", "kubek", "widelec", "żarówka",
+  "but", "kapelusz", "korona", "pierścionek", "skarpetka", "sukienka", "krawat", "plecak", "walizka", "prezent",
+  "serce", "buziak", "przytulas", "randka", "ślub", "kino", "pocałunek", "list miłosny", "róża", "obrączka",
+  "piłka", "bramka", "medal", "puchar", "narty", "łyżwy", "rolki", "deskorolka", "basen", "siłownia",
+  "duch", "robot", "kosmita", "pirat", "syrenka", "wampir", "czarodziej", "rycerz", "księżniczka", "superbohater",
+  "choinka", "Mikołaj", "zając wielkanocny", "dynia", "fajerwerki", "urodziny", "wakacje", "kemping", "ognisko",
+  "spanie", "taniec", "śpiewanie", "gotowanie", "pływanie", "bieganie", "czytanie", "płakanie", "śmiech", "ziewanie",
+  "lodówka", "pralka", "odkurzacz", "drabina", "młotek", "śrubokręt", "kłódka", "kotwica", "mapa", "kompas",
+];
