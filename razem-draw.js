@@ -130,14 +130,15 @@ const Draw = {
     else if (r.over) info.replaceChildren("Hasło było: ", h("span", { class: "word" }, r.word));
     else if (drawer) info.replaceChildren("Rysujesz: ", h("span", { class: "word" }, r.word));
     else info.replaceChildren(`${App.partner} rysuje: `, h("span", { class: "word" }, r.mask || ""));
-    $("#drawTools").style.visibility = drawer ? "visible" : "hidden";
+    $("#drawTools").classList.toggle("hidden", !drawer);
     $("#drawStart").classList.toggle("hidden", !!r && !r.over);
     $("#drawSkip").classList.toggle("hidden", !drawer);
     $("#drawGiveUp").classList.toggle("hidden", !drawer);
     $("#guess").disabled = !r || r.over || drawer;
     $("#board").style.cursor = drawer ? "crosshair" : "default";
     if (!r || r.over) $("#drawTimer").textContent = "";
-    $("#drawScore").textContent = `${App.me}: ${this.scores[App.meId] || 0}  💞  ${App.partner}: ${this.scores[App.partnerId] || 0}`;
+    const sc = (id) => h("div", { class: "sc" }, UI.av(id), h("b", {}, this.scores[id] || 0), App.nameOf(id));
+    $("#drawScore").replaceChildren(sc(App.meId), h("span", { class: "vs" }, icon("heart-fill")), sc(App.partnerId));
   },
 
   init() {

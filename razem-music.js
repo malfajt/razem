@@ -36,19 +36,32 @@ const Music = {
 
   ordered() { return Store.list("songs").sort((a, b) => a.created - b.created); },
 
+  thumb(s) { return `https://i.ytimg.com/vi/${encodeURIComponent(s.vid)}/mqdefault.jpg`; },
+
   render() {
     const items = this.ordered();
+    const cur = this.currentId && Store.get("songs", this.currentId);
+    // karta „teraz gra”
+    $("#npArt").replaceChildren(cur ? h("img", { src: this.thumb(cur), alt: "", onerror: (e) => e.target.replaceWith(icon("music")) }) : icon("music"));
+    $("#npLabel").textContent = cur ? "Teraz gra" : "Wspólna playlista";
+    $("#npTitle").textContent = cur ? cur.title
+      : items.length ? `${items.length} ${plural(items.length, "piosenka", "piosenki", "piosenek")} – posłuchajcie razem`
+      : "Dodajcie pierwszą piosenkę 💕";
+    $("#musicStart").disabled = !items.length;
+
     const ol = $("#songList");
     if (!items.length) {
       ol.replaceChildren(h("li", { class: "hint" }, "Wklejcie linki do ulubionych piosenek – Waszych, wspólnych 💕"));
       return;
     }
     ol.replaceChildren(...items.map((s, i) => h("li", { class: s.id === this.currentId ? "now" : "" },
-      h("span", { class: "who" }, `${i + 1}.`),
-      h("span", { class: "t", title: s.title }, (s.id === this.currentId ? "🔊 " : "") + s.title),
-      h("span", { class: "who" }, App.nameOf(s.owner)),
-      h("button", { title: "Graj razem", onclick: () => this.playTogether(s.id) }, "▶"),
-      h("button", { class: "ghost", title: "Usuń", onclick: () => confirm(`Usunąć „${s.title}”?`) && Store.remove("songs", s.id) }, "🗑️"),
+      s.id === this.currentId ? h("span", { class: "eq" }, h("i"), h("i"), h("i")) : h("span", { class: "idx" }, i + 1),
+      h("img", { class: "thumb", src: this.thumb(s), alt: "", loading: "lazy", onerror: (e) => (e.target.style.visibility = "hidden") }),
+      h("span", { class: "t", title: s.title }, s.title),
+      UI.av(s.owner, "sm"),
+      h("span", { class: "acts" },
+        h("button", { class: "iconbtn go", title: "Graj razem", onclick: () => this.playTogether(s.id) }, icon("play")),
+        h("button", { class: "iconbtn danger", title: "Usuń", onclick: () => confirm(`Usunąć „${s.title}”?`) && Store.remove("songs", s.id) }, icon("trash"))),
     )));
   },
 

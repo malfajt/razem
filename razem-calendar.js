@@ -47,16 +47,21 @@ const Calendar = {
       const date = this.iso(new Date(m.getFullYear(), m.getMonth(), d));
       const mine = this.photoOf(date, App.meId), theirs = this.photoOf(date, App.partnerId);
       const thumb = (p) => p ? h("img", { src: p.img, alt: "" }) : h("div", { class: "none" });
-      cells.push(h("div", { class: "day" + (date === today ? " today" : ""), onclick: () => this.open(date) },
-        h("span", { class: "n" }, d),
-        h("div", { class: "ph" }, thumb(mine), thumb(theirs))));
+      const cls = "day" + (date === today ? " today" : "") + (mine || theirs ? " has" : "") + (mine && theirs ? " both" : "");
+      cells.push(h("div", { class: cls, title: mine || theirs ? "" : "Dodaj zdjęcie", onclick: () => this.open(date) },
+        h("div", { class: "ph" }, thumb(mine), thumb(theirs)),
+        h("span", { class: "n" }, d)));
     }
     grid.replaceChildren(...cells);
 
     const all = Store.list("photos");
     const both = new Set(all.filter((p) => p.owner === App.meId).map((p) => p.date));
     const together = all.filter((p) => p.owner === App.partnerId && both.has(p.date)).length;
-    $("#calStats").textContent = `📸 ${all.length} zdjęć · 💞 ${together} dni, w których oboje dodaliście zdjęcie · Lewe zdjęcie w kratce – Twoje, prawe – ${App.partner}.`;
+    $("#calStats").replaceChildren(
+      h("span", { class: "pill" }, `📸 ${all.length} ${plural(all.length, "zdjęcie", "zdjęcia", "zdjęć")}`),
+      h("span", { class: "pill", title: "Dni, w których oboje dodaliście zdjęcie" }, `💞 ${together} ${plural(together, "wspólny dzień", "wspólne dni", "wspólnych dni")}`),
+      h("span", { class: "pill", title: "Lewa połowa kratki – Twoje zdjęcie, prawa – drugiej osoby" },
+        UI.av(App.meId, "xs"), "Ty", h("span", { style: "opacity:.4" }, "│"), App.partner, UI.av(App.partnerId, "xs")));
   },
 
   open(date) {
@@ -68,8 +73,8 @@ const Calendar = {
       h("h2", {}, new Date(date + "T12:00").toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long", year: "numeric" })),
       h("div", { class: "photos" }, fig(mine, App.me), fig(this.photoOf(date, App.partnerId), App.partner)),
       h("div", { class: "row", style: "justify-content:center" },
-        h("button", { onclick: () => { UI.closeModal(); $("#photoDate").value = date; $("#photoFile").click(); } }, mine ? "🔁 Zmień moje zdjęcie" : "📸 Dodaj moje zdjęcie"),
-        mine ? h("button", { class: "ghost", onclick: () => { if (confirm("Usunąć Twoje zdjęcie z tego dnia?")) { Store.remove("photos", mine.id); UI.closeModal(); } } }, "🗑️ Usuń moje") : null,
+        h("button", { onclick: () => { UI.closeModal(); $("#photoDate").value = date; $("#photoFile").click(); } }, icon("camera"), mine ? "Zmień moje zdjęcie" : "Dodaj moje zdjęcie"),
+        mine ? h("button", { class: "ghost", onclick: () => { if (confirm("Usunąć Twoje zdjęcie z tego dnia?")) { Store.remove("photos", mine.id); UI.closeModal(); } } }, icon("trash"), "Usuń moje") : null,
         h("button", { class: "ghost", onclick: () => UI.closeModal() }, "Zamknij")),
     );
   },

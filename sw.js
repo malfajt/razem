@@ -1,5 +1,5 @@
 // Service worker: aplikacja uruchamia się także bez internetu i aktualizuje się sama w tle.
-const CACHE = "razem-v1";
+const CACHE = "razem-v2";
 const FILES = [
   "./", "index.html", "razem.css", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png",
   "platform-web.js", "words.js", "questions.js", "razem-core.js", "razem-love.js", "razem-films.js",

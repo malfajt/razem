@@ -8,17 +8,20 @@ async function pushNtfy(topic, title, message, extra = {}) {
 }
 
 const Love = {
+  // duże serce wysyła „Myślę o Tobie”, a te poniżej są pod nim
   LIST: [
-    ["❤️", "Myślę o Tobie"], ["🥺", "Tęsknię za Tobą"], ["🤗", "Przytulam Cię mocno"], ["💋", "Buziak!"],
+    ["🥺", "Tęsknię za Tobą"], ["🤗", "Przytulam Cię mocno"], ["💋", "Buziak!"], ["😊", "Uśmiechnij się"],
     ["☀️", "Dzień dobry, kochanie"], ["🌙", "Dobranoc, kocham Cię"], ["📞", "Zadzwoń, jak możesz"], ["🍿", "Oglądamy coś dziś?"],
   ],
-  async send(emoji, text) {
-    $("#loveStatus").textContent = "Wysyłanie…";
+  async send(emoji, text, from) {
+    const st = $("#loveStatus");
+    if (from) UI.burst(from, emoji === "❤️" || emoji === "💌" ? undefined : [emoji, "💖", "💕"]);
+    st.className = "status"; st.textContent = "Wysyłanie…";
     try {
       await pushNtfy(loveTopic(App.partner), `${emoji} ${App.me}`, text, { priority: 5 });
-      $("#loveStatus").textContent = `Wysłano do ${App.partner} ✓`;
+      st.classList.add("ok"); st.textContent = `${emoji} Wysłano do ${App.partner} ✓`;
     } catch {
-      $("#loveStatus").textContent = "Nie udało się wysłać 😕 spróbuj za chwilę";
+      st.classList.add("err"); st.textContent = "Nie udało się wysłać 😕 spróbuj za chwilę";
     }
   },
   copy(text, btn) {
@@ -29,11 +32,12 @@ const Love = {
   },
   init() {
     $("#loveButtons").replaceChildren(...this.LIST.map(([e, t]) =>
-      h("button", { class: "ghost", onclick: () => this.send(e, t) }, `${e} ${t}`)));
+      h("button", { class: "chip", onclick: (ev) => this.send(e, t, ev.currentTarget) }, h("b", {}, e), h("span", {}, t))));
+    $("#bigLove").onclick = (ev) => this.send("❤️", "Myślę o Tobie", ev.currentTarget);
     const custom = () => {
       const t = $("#loveCustom").value.trim();
       if (!t) return $("#loveCustom").focus();
-      this.send("💌", t); $("#loveCustom").value = "";
+      this.send("💌", t, $("#loveSend")); $("#loveCustom").value = "";
     };
     $("#loveSend").onclick = custom;
     $("#loveCustom").addEventListener("keydown", (e) => e.key === "Enter" && custom());
@@ -62,17 +66,26 @@ const QA = {
     $("#qaMineBox").classList.toggle("hidden", !!qa.mine);
     $("#qaMine").classList.toggle("hidden", !qa.mine);
     $("#qaMineText").textContent = qa.mine || "";
-    if (qa.theirs && qa.mine) { $("#qaTheirsWho").textContent = `${App.partner}:`; $("#qaTheirs").textContent = qa.theirs; }
-    else {
-      $("#qaTheirs").textContent = "";
-      $("#qaTheirsWho").textContent = qa.theirs ? `👀 ${App.partner} już odpowiedział(a) – odpowiedz, żeby zobaczyć!`
-        : qa.mine ? `⏳ Czekamy na odpowiedź: ${App.partner}…` : "";
-    }
+    const box = $("#qaTheirsBox");
+    box.className = "bubble theirs";
+    if (qa.theirs && qa.mine) {
+      $("#qaTheirsWho").textContent = App.partner;
+      $("#qaTheirs").textContent = qa.theirs;
+    } else if (qa.theirs) {
+      box.classList.add("locked");
+      $("#qaTheirsWho").textContent = `🔒 ${App.partner} już odpowiedział(a)`;
+      $("#qaTheirs").textContent = "Odpowiedz, żeby zobaczyć 👀";
+    } else if (qa.mine) {
+      box.classList.add("waiting");
+      $("#qaTheirsWho").textContent = App.partner;
+      $("#qaTheirs").replaceChildren(h("span", { class: "typing" }, h("i"), h("i"), h("i")));
+    } else box.classList.add("hidden");
     const past = Object.entries(this.qa).filter(([d, v]) => d !== date && v.mine && v.theirs).sort((a, b) => b[0].localeCompare(a[0]));
+    const day = (d) => new Date(d + "T12:00").toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
     $("#qaArchive").replaceChildren(...(past.length ? past.map(([d, v]) => h("div", { class: "card" },
-      h("div", { class: "hint" }, d), h("div", { class: "q" }, v.q || this.questionFor(d)),
-      h("div", { class: "who" }, App.me + ":"), h("div", { class: "answer" }, v.mine),
-      h("div", { class: "who" }, App.partner + ":"), h("div", { class: "answer" }, v.theirs)))
+      h("div", { class: "eyebrow" }, day(d)), h("div", { class: "q" }, v.q || this.questionFor(d)),
+      h("div", { class: "bubble mine" }, h("div", { class: "who" }, "Ty"), h("div", { class: "answer" }, v.mine)),
+      h("div", { class: "bubble theirs" }, h("div", { class: "who" }, App.partner), h("div", { class: "answer" }, v.theirs))))
       : [h("div", { class: "hint" }, "Tu pojawią się pytania, na które oboje odpowiedzieliście.")]));
   },
 

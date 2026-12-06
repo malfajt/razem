@@ -43,7 +43,7 @@ const Games = {
     if (g.over) txt = g.winner == null ? "🤝 Remis!" : g.winner === g.me ? "🎉 Wygrałeś/aś!" : `🏆 Wygrywa ${App.partner}!`;
     else txt = this.impl[g.kind].status?.(g) || (this.myTurn() ? "👉 Twój ruch" : `⏳ Ruch: ${App.partner}`);
     info.replaceChildren(`${this.NAMES[g.kind]} · ${txt} `);
-    if (g.over) info.append(h("button", { onclick: () => this.invite(g.kind) }, "🔁 Jeszcze raz"));
+    if (g.over) info.append(h("button", { class: "small", onclick: () => this.invite(g.kind) }, "🔁 Jeszcze raz"));
   },
 
   impl: {},
@@ -77,7 +77,7 @@ Games.impl.ttt = {
   render(g) {
     return h("div", { class: "grid ttt" }, ...g.b.map((v, i) => h("div", {
       class: "cell", onclick: () => Games.commit({ i }),
-    }, v == null ? "" : v === 0 ? "❌" : "⭕")));
+    }, v == null ? "" : v === 0 ? icon("close", "x") : icon("o", "o"))));
   },
 };
 

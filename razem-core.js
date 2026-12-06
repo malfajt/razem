@@ -24,6 +24,23 @@ function h(tag, attrs = {}, ...kids) {
   return el;
 }
 
+// ikonka z zestawu w razem.html (#i-…)
+function icon(name, cls = "") {
+  const NS = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(NS, "svg"), u = document.createElementNS(NS, "use");
+  s.setAttribute("class", ("i " + cls).trim());
+  u.setAttribute("href", "#i-" + name);
+  s.append(u);
+  return s;
+}
+const initial = (name) => (Array.from((name || "?").trim())[0] || "?").toUpperCase();
+// 1 zdjęcie, 2 zdjęcia, 5 zdjęć
+function plural(n, one, few, many) {
+  if (n === 1) return one;
+  const d = n % 10, t = n % 100;
+  return d >= 2 && d <= 4 && (t < 12 || t > 14) ? few : many;
+}
+
 const App = {
   me: "", partner: "", pair: "", meId: "", partnerId: "",
   clientId: rid(8),
@@ -36,6 +53,8 @@ const App = {
 // ---------- interfejs: dymki, okno, status ----------
 const UI = {
   toast(text, ms = 2600) {
+    // ten sam dymek już wisi – nie dokładaj drugiego
+    if ([...$("#toasts").children].some((t) => t.textContent === text && t.style.opacity !== "0")) return;
     const el = h("div", { class: "toast" }, text);
     $("#toasts").append(el);
     setTimeout(() => (el.style.opacity = "0"), ms);
@@ -48,10 +67,29 @@ const UI = {
   },
   closeModal() { $("#modal").classList.add("hidden"); },
   status() {
-    const el = $("#status");
-    if (Net.partnerOnline) el.textContent = `🟢 ${App.partner} jest tutaj z Tobą` + (Net.p2p ? " ⚡" : "");
-    else el.textContent = `⚪ ${App.partner} nie ma teraz w „Razem” – dane zsynchronizują się, gdy wejdzie`;
+    const el = $("#status"), on = Net.partnerOnline;
+    document.body.classList.toggle("online", on);
+    el.textContent = on ? `${App.partner} jest tutaj z Tobą` + (Net.p2p ? " · ⚡ na żywo" : "") : `${App.partner} jest teraz offline`;
+    el.title = on ? "" : "Wszystko, co dodasz, zsynchronizuje się, gdy druga osoba wejdzie do „Razem”.";
+    $("#chatSub").textContent = on ? "jest tutaj" : "offline – przeczyta później";
     App.emit({ type: "presence-change" });
+  },
+  // kółko z inicjałem osoby
+  av(id, cls = "") {
+    const name = App.nameOf(id) || "?";
+    return h("span", { class: `av ${id === App.meId ? "me" : "partner"} ${cls}`.trim(), title: name }, initial(name));
+  },
+  // wybuch serduszek z elementu
+  burst(from, chars = ["❤️", "💖", "💕", "💗", "💘", "🩷"]) {
+    const r = from.getBoundingClientRect(), fx = $("#fx");
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (let i = 0; i < 16; i++) {
+      const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 130;
+      const el = h("span", { style: `left:${x}px;top:${y}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 110}px;` +
+        `--rot:${(Math.random() - 0.5) * 90}deg;--s:${16 + Math.random() * 20}px;animation-delay:${Math.random() * 0.15}s` }, chars[i % chars.length]);
+      fx.append(el);
+      setTimeout(() => el.remove(), 2000);
+    }
   },
 };
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") UI.closeModal(); });
@@ -354,10 +392,13 @@ App.on("chat", (m) => {
 });
 $("#chatBtn").onclick = () => Chat.open($("#chat").classList.contains("hidden"));
 $("#chatClose").onclick = () => Chat.open(false);
-$("#chatInput").addEventListener("keydown", (e) => {
-  const t = e.target.value.trim();
-  if (e.key === "Enter" && t) { Chat.send(t); e.target.value = ""; }
-});
+function chatSubmit() {
+  const inp = $("#chatInput"), t = inp.value.trim();
+  if (!t) return;
+  Chat.send(t); inp.value = ""; inp.focus();
+}
+$("#chatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") chatSubmit(); });
+$("#chatSend").onclick = chatSubmit;
 
 // ---------- zakładki ----------
 const Tabs = {

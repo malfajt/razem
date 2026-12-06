@@ -5,6 +5,7 @@ const Setup = {
     return Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => chars[b % chars.length]).join("");
   },
   show(s) {
+    document.body.classList.add("setupMode");
     $("#setup").classList.remove("hidden");
     $("main").classList.add("hidden");
     $("#tabs").classList.add("hidden");
@@ -13,6 +14,7 @@ const Setup = {
     $("#sPair").value = s.pair || "";
   },
   init() {
+    $("#sCancel").onclick = () => location.reload();
     $("#sGen").onclick = () => { $("#sPair").value = this.code(); };
     $("#sCopy").onclick = () => navigator.clipboard.writeText($("#sPair").value.trim()).then(() => UI.toast("Skopiowano kod ✓"));
     $("#sSave").onclick = async () => {
@@ -42,6 +44,10 @@ const Setup = {
   App.me = s.name; App.partner = s.partner; App.pair = s.pair;
   App.meId = slug(s.name); App.partnerId = slug(s.partner);
   document.title = `Razem: ${App.me} & ${App.partner} ❤️`;
+  $("#title").textContent = `${App.me} & ${App.partner}`;
+  $("#avMe").textContent = initial(App.me);
+  $("#avPartner").textContent = $("#chatAv").textContent = initial(App.partner);
+  $("#chatName").textContent = App.partner;
 
   await Store.load();
   await Chat.load();

@@ -5,37 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Razem ❤️</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#16161c">
+<meta name="theme-color" content="#0d0818">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Razem">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
 <link rel="stylesheet" href="razem.css">
 </head>
 <body>
-<header>
-  <h1>❤️ Razem</h1>
-  <div id="status">łączenie…</div>
-  <button id="chatBtn" class="ghost">💬<span class="lbl"> Czat</span> <span id="badge" class="badge hidden"></span></button>
-  <button id="gearBtn" class="ghost" title="Ustawienia">⚙️</button>
+<!-- ikonki -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.5-9.4-9.2C1.3 7.8 3.4 4.3 7 4.3c2.1 0 3.7 1.1 5 3 1.3-1.9 2.9-3 5-3 3.6 0 5.7 3.5 4.4 6.8-1.8 4.7-9.4 9.2-9.4 9.2z"/></symbol>
+  <symbol id="i-heart-fill" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 21s-8.2-4.9-10.1-10C.6 7.4 2.9 3.5 6.9 3.5c2.2 0 3.9 1.1 5.1 3 1.2-1.9 2.9-3 5.1-3 4 0 6.3 3.9 5 7.5C20.2 16.1 12 21 12 21z"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 3.9"/><path d="M12 17.3v.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M7.5 3.5v17M16.5 3.5v17M3 8.5h4.5M3 15.5h4.5M16.5 8.5H21M16.5 15.5H21M3 12h4.5M16.5 12H21"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path fill="currentColor" stroke="none" d="M12 17.6s-2.9-1.7-2.9-3.4c0-1 .7-1.7 1.6-1.7.6 0 1 .3 1.3.8.3-.5.7-.8 1.3-.8.9 0 1.6.7 1.6 1.7 0 1.7-2.9 3.4-2.9 3.4z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14 6.6l3.4 3.4"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.8 2.8 0 0 1-4.9 1.2L14.5 15h-5l-1.9 2.2a2.8 2.8 0 0 1-4.9-1.2l-.6-3A5 5 0 0 1 7 7z"/><path d="M8 10v4M6 12h4"/><path d="M15.5 11h.01M17.5 13h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.64 15.75A8.5 8.5 0 1 1 7.75 18.86L3 20.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5L10.6 13.4"/><path d="M20.5 3.5l-6.3 17-3.6-7.1L3.5 9.8z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5A2 2 0 0 0 9 21.5h6a2 2 0 0 0 2-2L18 7M9 7V4.5h6V7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 6.1v11.8a.9.9 0 0 0 1.4.75L15 12.75a.9.9 0 0 0 0-1.5L6.4 5.35A.9.9 0 0 0 5 6.1z"/><path d="M18.5 5.5v13" stroke-width="2.4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2L9 4h6l1.5 2.5h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="duo" id="duo" aria-hidden="true">
+    <span class="av me" id="avMe"></span>
+    <span class="av partner" id="avPartner"></span>
+    <span class="duoHeart"><svg class="i"><use href="#i-heart-fill"/></svg></span>
+  </div>
+  <div class="titleBox">
+    <h1 id="title">Razem</h1>
+    <div id="status">łączenie…</div>
+  </div>
+  <button id="chatBtn" class="icon" title="Czat"><svg class="i"><use href="#i-chat"/></svg><span id="badge" class="badge hidden"></span></button>
+  <button id="gearBtn" class="icon" title="Ustawienia"><svg class="i"><use href="#i-sliders"/></svg></button>
 </header>
 
 <nav id="tabs">
-  <button data-tab="love" class="on"><i>💌</i><span>Myślę</span></button>
-  <button data-tab="qa"><i>❓</i><span>Pytanie</span></button>
-  <button data-tab="films"><i>🎡</i><span>Filmy</span></button>
-  <button data-tab="music"><i>🎵</i><span>Muzyka</span></button>
-  <button data-tab="calendar"><i>📅</i><span>Kalendarz</span></button>
-  <button data-tab="draw"><i>🎨</i><span>Kalambury</span></button>
-  <button data-tab="games"><i>🎲</i><span>Gry</span></button>
+  <button data-tab="love" class="on"><i><svg class="i"><use href="#i-heart"/></svg></i><span>Myślę</span></button>
+  <button data-tab="qa"><i><svg class="i"><use href="#i-question"/></svg></i><span>Pytanie</span></button>
+  <button data-tab="films"><i><svg class="i"><use href="#i-film"/></svg></i><span>Filmy</span></button>
+  <button data-tab="music"><i><svg class="i"><use href="#i-music"/></svg></i><span>Muzyka</span></button>
+  <button data-tab="calendar"><i><svg class="i"><use href="#i-calendar"/></svg></i><span>Kalendarz</span></button>
+  <button data-tab="draw"><i><svg class="i"><use href="#i-pencil"/></svg></i><span>Kalambury</span></button>
+  <button data-tab="games"><i><svg class="i"><use href="#i-game"/></svg></i><span>Gry</span></button>
 </nav>
 
 <!-- ===== USTAWIENIA ===== -->
 <section id="setup" class="hidden">
+  <div class="welcome">
+    <div class="logo"><svg class="i"><use href="#i-heart-fill"/></svg></div>
+    <h2>Razem</h2>
+    <p>Nasze wspólne miejsce na odległość: wiadomości, pytanie dnia, filmy, muzyka, zdjęcia i gry.</p>
+  </div>
   <div class="panel setup">
-    <h2>Witaj w „Razem” ❤️</h2>
     <label>Twoje imię <input id="sName" maxlength="20" autocomplete="off"></label>
     <label>Imię drugiej osoby <input id="sPartner" maxlength="20" autocomplete="off"></label>
     <label>Kod pary <input id="sPair" autocomplete="off" autocapitalize="off" placeholder="wklej kod albo wygeneruj"></label>
@@ -46,8 +87,8 @@
     <div class="hint">Kod pary musi być <b>taki sam</b> jak w rozszerzeniu i u drugiej osoby. Jedna osoba go generuje i wysyła drugiej.
       Imiona wpiszcie „na krzyż” – u niej: jej imię i Twoje, dokładnie tak samo zapisane.</div>
     <div class="row">
-      <button id="sSave" class="big">Zapisz</button>
-      <button id="sCancel" class="ghost hidden" onclick="location.reload()">Anuluj</button>
+      <button id="sSave" class="big wide">Zapisz</button>
+      <button id="sCancel" class="ghost hidden">Anuluj</button>
     </div>
   </div>
 </section>
@@ -55,49 +96,53 @@
 <main>
   <!-- ===== MYŚLĘ O TOBIE ===== -->
   <section id="tab-love">
-    <div class="panel narrow">
-      <h2>💌 Wyślij na telefon <span id="partnerTopicName"></span></h2>
-      <div class="love" id="loveButtons"></div>
-      <div class="row">
-        <input id="loveCustom" maxlength="140" placeholder="własna wiadomość…">
-        <button id="loveSend">Wyślij</button>
+    <div class="stack narrow">
+      <div class="panel loveHero">
+        <div class="eyebrow">Wyślij na telefon: <span id="partnerTopicName"></span></div>
+        <button id="bigLove" class="bigHeart" title="Myślę o Tobie"><svg class="i"><use href="#i-heart-fill"/></svg></button>
+        <div class="bigLabel">Myślę o Tobie</div>
+        <div class="status" id="loveStatus">Stuknij serce – dostanie powiadomienie</div>
       </div>
-      <div class="status" id="loveStatus"></div>
-      <details>
-        <summary>📱 Jak dostawać te wiadomości na telefon?</summary>
+      <div class="love" id="loveButtons"></div>
+      <div class="composer">
+        <input id="loveCustom" maxlength="140" placeholder="Napisz coś od siebie…" enterkeyhint="send">
+        <button id="loveSend" class="send" title="Wyślij"><svg class="i"><use href="#i-send"/></svg></button>
+      </div>
+      <details class="panel soft">
+        <summary>Jak dostawać te wiadomości na telefon?</summary>
         <div class="hint">
           1. Zainstaluj darmową aplikację <b>ntfy</b> (App Store / Google Play) i zezwól na powiadomienia.<br>
-          2. Kliknij <b>+</b> i wpisz swój temat: <span class="mono" id="myTopic"></span>
-          <button id="copyMyTopic" class="ghost">Kopiuj mój temat</button><br>
+          2. Stuknij <b>+</b> i wpisz swój temat: <span class="mono" id="myTopic"></span>
+          <button id="copyMyTopic" class="ghost small">Kopiuj mój temat</button><br>
           3. iPhone: Ustawienia → Skupienie → Nie przeszkadzać → Aplikacje → Dodaj → <b>ntfy</b>
           (żeby przychodziło także w trybie „Nie przeszkadzać”).
         </div>
       </details>
-      <details>
-        <summary>📲 Temat drugiej osoby (np. do skrótu w iPhonie)</summary>
+      <details class="panel soft">
+        <summary>Temat drugiej osoby (np. do skrótu w iPhonie)</summary>
         <div class="hint"><span class="mono" id="partnerTopic"></span>
-          <button id="copyPartnerTopic" class="ghost">Kopiuj temat drugiej osoby</button></div>
+          <button id="copyPartnerTopic" class="ghost small">Kopiuj temat drugiej osoby</button></div>
       </details>
     </div>
   </section>
 
   <!-- ===== PYTANIE DNIA ===== -->
   <section id="tab-qa" class="hidden">
-    <div class="panel narrow">
-      <div class="hint" id="qaDate"></div>
-      <div class="q" id="qaQuestion"></div>
-      <div id="qaMineBox">
-        <textarea id="qaInput" maxlength="1000" placeholder="Twoja odpowiedź…"></textarea>
-        <button id="qaSend">Odpowiedz</button>
+    <div class="stack narrow">
+      <div class="panel qaCard">
+        <div class="eyebrow">Pytanie dnia · <span id="qaDate"></span></div>
+        <div class="q" id="qaQuestion"></div>
+        <div id="qaMineBox">
+          <textarea id="qaInput" maxlength="1000" placeholder="Twoja odpowiedź…"></textarea>
+          <button id="qaSend" class="wide">Odpowiedz</button>
+        </div>
+        <div class="bubbles">
+          <div id="qaMine" class="bubble mine hidden"><div class="who">Ty</div><div class="answer" id="qaMineText"></div></div>
+          <div id="qaTheirsBox" class="bubble theirs hidden"><div class="who" id="qaTheirsWho"></div><div class="answer" id="qaTheirs"></div></div>
+        </div>
       </div>
-      <div id="qaMine" class="hidden">
-        <div class="who">Ty:</div>
-        <div class="answer" id="qaMineText"></div>
-      </div>
-      <div class="who" id="qaTheirsWho"></div>
-      <div class="answer" id="qaTheirs"></div>
-      <details>
-        <summary>📚 Wasze poprzednie odpowiedzi</summary>
+      <details class="panel soft">
+        <summary>Wasze poprzednie odpowiedzi</summary>
         <div id="qaArchive"></div>
       </details>
     </div>
@@ -106,9 +151,18 @@
   <!-- ===== KOŁO FILMÓW ===== -->
   <section id="tab-films" class="hidden">
     <div class="cols">
+      <div class="panel center wheelPanel">
+        <h2>Koło filmów</h2>
+        <div class="wheelWrap">
+          <div class="pointer"></div>
+          <canvas id="wheel" width="560" height="560"></canvas>
+        </div>
+        <button id="spin" class="big wide">🎡 Zakręć!</button>
+        <div class="hint">Kręcić może każde z was – koło obraca się u obojga tak samo.</div>
+      </div>
       <div class="panel">
-        <h2>Nasza lista filmów</h2>
-        <div class="row">
+        <h2>Nasza lista</h2>
+        <div class="row add">
           <input id="filmTitle" placeholder="Tytuł filmu / serialu" maxlength="100">
           <input id="filmUrl" placeholder="link (opcjonalnie)">
           <button id="filmAdd">Dodaj</button>
@@ -116,51 +170,52 @@
         <label class="check"><input type="checkbox" id="filmShowWatched"> pokaż obejrzane</label>
         <ul id="filmList" class="list"></ul>
       </div>
-      <div class="panel center">
-        <div class="wheelWrap">
-          <div class="pointer">▼</div>
-          <canvas id="wheel" width="520" height="520"></canvas>
-        </div>
-        <button id="spin" class="big">🎡 Zakręć!</button>
-        <div class="hint">Kręcić może każde z was – koło obraca się u obojga tak samo.</div>
-      </div>
     </div>
   </section>
 
   <!-- ===== MUZYKA ===== -->
   <section id="tab-music" class="hidden">
-    <div class="panel">
-      <h2>Wspólna playlista</h2>
-      <div class="row">
-        <input id="songUrl" placeholder="Wklej link z YouTube (piosenka / teledysk)">
-        <button id="songAdd">Dodaj</button>
+    <div class="stack mid">
+      <div class="panel player">
+        <div class="npArt" id="npArt"><svg class="i"><use href="#i-music"/></svg></div>
+        <div class="npText">
+          <div class="eyebrow" id="npLabel">Wspólna playlista</div>
+          <div class="npTitle" id="npTitle">Wybierzcie piosenkę</div>
+          <div class="row controls">
+            <button id="musicStart"><svg class="i"><use href="#i-play"/></svg> Słuchajmy razem</button>
+            <button id="musicNext" class="icon" title="Następna (u obojga)"><svg class="i"><use href="#i-next"/></svg></button>
+            <label class="check"><input type="checkbox" id="musicShuffle"> losowo</label>
+          </div>
+        </div>
       </div>
-      <div class="row">
-        <button id="musicStart" class="big">▶ Słuchajmy razem</button>
-        <button id="musicNext" class="ghost">⏭ Następna</button>
-        <label class="check"><input type="checkbox" id="musicShuffle"> losowo</label>
+      <div class="panel">
+        <h2>Playlista</h2>
+        <div class="row add">
+          <input id="songUrl" placeholder="Wklej link z YouTube (piosenka / teledysk)">
+          <button id="songAdd">Dodaj</button>
+        </div>
+        <ol id="songList" class="list songs"></ol>
+        <div class="hint" id="musicHint"></div>
       </div>
-      <div class="hint" id="musicHint"></div>
-      <ol id="songList" class="list songs"></ol>
     </div>
   </section>
 
   <!-- ===== KALENDARZ ===== -->
   <section id="tab-calendar" class="hidden">
-    <div class="panel">
+    <div class="panel calPanel">
       <div class="calHead">
-        <button id="calPrev" class="ghost">◀</button>
+        <button id="calPrev" class="icon" title="Poprzedni miesiąc"><svg class="i"><use href="#i-left"/></svg></button>
         <h2 id="calTitle"></h2>
-        <button id="calNext" class="ghost">▶</button>
+        <button id="calNext" class="icon" title="Następny miesiąc"><svg class="i"><use href="#i-right"/></svg></button>
       </div>
-      <div class="row">
+      <div class="calStats" id="calStats"></div>
+      <div id="calGrid" class="calGrid"></div>
+      <div class="row add photoAdd">
         <input type="date" id="photoDate">
         <input id="photoCaption" placeholder="podpis (opcjonalnie)" maxlength="140">
-        <button id="photoPick">📸 Dodaj zdjęcie dnia</button>
+        <button id="photoPick"><svg class="i"><use href="#i-camera"/></svg> Dodaj zdjęcie dnia</button>
         <input type="file" id="photoFile" accept="image/*" hidden>
       </div>
-      <div class="hint" id="calStats"></div>
-      <div id="calGrid" class="calGrid"></div>
     </div>
   </section>
 
@@ -168,17 +223,19 @@
   <section id="tab-draw" class="hidden">
     <div class="cols draw">
       <div class="panel">
-        <div class="row between">
+        <div class="row between drawTop">
           <div id="drawInfo" class="drawInfo">Kliknij „Rysuję!”, żeby zacząć rundę.</div>
           <div id="drawTimer" class="timer"></div>
         </div>
         <canvas id="board" width="900" height="560"></canvas>
-        <div class="row tools" id="drawTools">
-          <span id="colors"></span>
-          <button class="size" data-s="4">•</button>
-          <button class="size on" data-s="9">●</button>
-          <button class="size" data-s="22">⬤</button>
-          <button id="drawClear" class="ghost">🗑️</button>
+        <div class="tools" id="drawTools">
+          <span id="colors" class="colors"></span>
+          <span class="sizes">
+            <button class="size" data-s="4" title="cienko"><i style="--d:5px"></i></button>
+            <button class="size on" data-s="9" title="średnio"><i style="--d:10px"></i></button>
+            <button class="size" data-s="22" title="grubo"><i style="--d:17px"></i></button>
+          </span>
+          <button id="drawClear" class="icon" title="Wyczyść"><svg class="i"><use href="#i-trash"/></svg></button>
         </div>
       </div>
       <div class="panel side">
@@ -186,9 +243,7 @@
         <button id="drawStart" class="big">✏️ Rysuję!</button>
         <button id="drawSkip" class="ghost hidden">🔄 Inne hasło</button>
         <button id="drawGiveUp" class="ghost hidden">🏳️ Pokaż hasło</button>
-        <div class="row">
-          <input id="guess" placeholder="Zgadnij… (Enter)" maxlength="60" enterkeyhint="send">
-        </div>
+        <input id="guess" placeholder="Zgadnij… (Enter)" maxlength="60" enterkeyhint="send">
         <ul id="guesses" class="guesses"></ul>
       </div>
     </div>
@@ -197,11 +252,11 @@
   <!-- ===== GRY ===== -->
   <section id="tab-games" class="hidden">
     <div class="panel">
-      <div class="row gamePick">
-        <button data-game="ttt">❌⭕ Kółko i krzyżyk</button>
-        <button data-game="c4">🔴🟡 Połącz 4</button>
-        <button data-game="ships">🚢 Statki</button>
-        <button data-game="checkers">⚫⚪ Warcaby</button>
+      <div class="gamePick">
+        <button data-game="ttt"><b>❌</b><span>Kółko i krzyżyk</span></button>
+        <button data-game="c4"><b>🔴</b><span>Połącz 4</span></button>
+        <button data-game="ships"><b>🚢</b><span>Statki</span></button>
+        <button data-game="checkers"><b>👑</b><span>Warcaby</span></button>
       </div>
       <div id="gameInfo" class="gameInfo">Wybierz grę – druga osoba dostanie zaproszenie.</div>
       <div id="gameArea" class="gameArea"></div>
@@ -211,13 +266,21 @@
 
 <!-- ===== CZAT ===== -->
 <aside id="chat" class="hidden">
-  <div class="chatHead">💬 Czat <button id="chatClose" class="ghost">✕</button></div>
+  <div class="chatHead">
+    <span class="av partner" id="chatAv"></span>
+    <div class="chatWho"><b id="chatName">Czat</b><small id="chatSub"></small></div>
+    <button id="chatClose" class="icon" title="Zamknij"><svg class="i"><use href="#i-close"/></svg></button>
+  </div>
   <div id="chatLog" class="chatLog"></div>
-  <div class="row"><input id="chatInput" placeholder="Napisz…" maxlength="500" enterkeyhint="send"></div>
+  <div class="composer">
+    <input id="chatInput" placeholder="Napisz…" maxlength="500" enterkeyhint="send">
+    <button id="chatSend" class="send" title="Wyślij"><svg class="i"><use href="#i-send"/></svg></button>
+  </div>
 </aside>
 
 <div id="modal" class="modal hidden"><div class="modalBox" id="modalBox"></div></div>
 <div id="toasts" class="toasts"></div>
+<div id="fx" class="fx"></div>
 
 <script src="platform-web.js"></script>
 <script src="words.js"></script>
